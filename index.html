@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lucacoccia ~ portfolio</title>
+    <meta name="description"
+        content="Minimal terminal-like personal portfolio of Luca Coccia - CS & AI MSc Student @ Sapienza, applied ML/AI and full-stack software engineering." />
+    <meta property="og:title" content="lucacoccia ~ portfolio" />
+    <meta property="og:description"
+        content="Minimal terminal-like personal portfolio of Luca Coccia - CS & AI MSc Student @ Sapienza, applied ML/AI and full-stack software engineering." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b0d0c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <section id="bootscreen" aria-label="Session boot">
+        <div class="bootwrapper">
+            <pre id="boottext" aria-live="polite"></pre>
+            <button type="button" id="skipboot" class="skipbtn">
+                [press any key or click to skip]
+            </button>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <section class="shell-section" aria-labelledby="prompt-about">
+            <h1 id="prompt-about" class="prompt-line">
+                <span class="prompt">guest@lucacoccia</span><span class="colon">:</span><span class="path">~</span><span
+                    class="dollar">$</span><span class="typed-cmd">whoami</span>
+            </h1>
+            <div class="block">
+                <p>
+                    Hi, I'm Luca Coccia, a Computer Engineering Graduate, CS &amp; AI MSc Student @ Sapienza University
+                    of Rome.
+                </p>
+                <p>
+                    Applied ML &amp; AI, with some experience in full-stack software engineering and binary analysis.
+                </p>
+            </div>
+        </section>
+
+        <section class="shell-section" aria-labelledby="prompt-projects">
+            <h2 id="prompt-projects" class="prompt-line">
+                <span class="prompt">guest@lucacoccia</span><span class="colon">:</span><span class="path">~</span><span
+                    class="dollar">$</span><span class="typed-cmd">ls projects/</span>
+            </h2>
+            <div class="block">
+                <ul class="proj-list">
+                    <li>
+                        <a href="https://github.com/lucaccc1/M-L-GP" target="_blank"
+                            rel="noopener noreferrer">M(L)GP/</a>
+                        <span class="desc">
+                            A machine learning project focused on predicting MotoGP race outcomes using historical
+                            performance and telemetry data.
+                        </span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lucaccc1/RECoN-dir" target="_blank"
+                            rel="noopener noreferrer">RECoN/dir/</a>
+                        <span class="desc">
+                            A headless tool designed to automatically assign descriptive names to functions in stripped
+                            binaries, evaluating LLMs for automated assembly analysis.
+                        </span>
+                    </li>
+                    <li>
+                        <a href="https://rinnemon.vercel.app" target="_blank" rel="noopener noreferrer">Rinnemon</a>
+                        <span class="desc">
+                            Browser-based roguelike inspired by Pokémon mechanics.
+                        </span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lucaccc1/resume" target="_blank"
+                            rel="noopener noreferrer">Resume/</a>
+                        <span class="desc">
+                            A lightweight way to keep my LaTeX resume automatically compiled and up to date via GitHub
+                            Actions.
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="shell-section" aria-labelledby="prompt-contacts">
+            <h2 id="prompt-contacts" class="prompt-line">
+                <span class="prompt">guest@lucacoccia</span><span class="colon">:</span><span class="path">~</span><span
+                    class="dollar">$</span><span class="typed-cmd">cat contact.txt</span>
+            </h2>
+            <div class="block contact-block">
+                <p class="contact-row">
+                    <span class="contact-label">email:</span>
+                    <a href="mailto:lucaccc01@gmail.com">lucaccc01@gmail.com</a>
+                    <button type="button" id="copy-email" class="inline-action"
+                        aria-label="Copy email address lucaccc01@gmail.com">
+                        [copy]
+                    </button>
+                </p>
+                <p class="contact-row">
+                    <span class="contact-label">github:</span>
+                    <a href="https://github.com/lucaccc1" target="_blank"
+                        rel="noopener noreferrer">github.com/lucaccc1</a>
+                </p>
+            </div>
+        </section>
+
+        <footer class="prompt-line footer-prompt">
+            <div class="prompt-idle">
+                <span class="prompt">guest@lucacoccia</span><span class="colon">:</span><span class="path">~</span><span
+                    class="dollar">$</span>
+                <span class="cursor" aria-hidden="true">█</span>
+            </div>
+            <button type="button" id="replay-boot" class="inline-action replay-btn">
+                [replay boot]
+            </button>
+        </footer>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+
+</body>
+
+</html>
