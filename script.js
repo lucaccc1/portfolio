@@ -7,10 +7,10 @@ export const BOOT_LINES = [
 ];
 
 export const BOOT_TIMING = {
-    lineDelayMs: 180,
-    charDelayMs: 9,
-    endPauseMs: 280,
-    fadeMs: 200,
+    lineDelayMs: 360,
+    charDelayMs: 18,
+    endPauseMs: 560,
+    fadeMs: 400,
 };
 
 export const calculateBootTiming = (lines = BOOT_LINES, timing = BOOT_TIMING) => {
@@ -56,6 +56,7 @@ export function initPortfolio() {
     const bootScreenEl = document.getElementById("bootscreen");
     const mainContentEl = document.getElementById("main-content");
     const skipBootBtn = document.getElementById("skipboot");
+    const replayBootBtn = document.getElementById("replay-boot");
 
     if (!bootTextEl || !bootScreenEl || !mainContentEl) {
         return;
@@ -71,8 +72,55 @@ export function initPortfolio() {
         writeBootSeen(true);
     }
 
-    function runBoot() {
-        bootTextEl.textContent = BOOT_LINES.join("\n");
+    function typeLine(line, runId) {
+        return new Promise((resolve) => {
+            let i = 0;
+            const row = document.createElement("div");
+            bootTextEl.appendChild(row);
+
+            const tick = () => {
+                if (runId !== activeRunId) {
+                    resolve(false);
+                    return;
+                }
+                if (i < line.length) {
+                    row.textContent += line[i];
+                    i++;
+                    setTimeout(tick, BOOT_TIMING.charDelayMs);
+                } else {
+                    resolve(true);
+                }
+            };
+            tick();
+        });
+    }
+
+    function wait(ms, runId) {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve(runId === activeRunId), ms);
+        });
+    }
+
+    async function runBoot() {
+        const runId = ++activeRunId;
+        bootTextEl.textContent = "";
+        bootScreenEl.style.opacity = "1";
+        bootScreenEl.hidden = false;
+        mainContentEl.hidden = true;
+
+        for (const line of BOOT_LINES) {
+            const completed = await typeLine(line, runId);
+            if (!completed) return;
+            const stayed = await wait(BOOT_TIMING.lineDelayMs, runId);
+            if (!stayed) return;
+        }
+
+        if (!(await wait(BOOT_TIMING.endPauseMs, runId))) return;
+
+        bootScreenEl.style.opacity = "0";
+        if (!(await wait(BOOT_TIMING.fadeMs, runId))) return;
+
+        showMainContentImmediate();
     }
 
     const handleSkipInput = () => {
@@ -90,6 +138,13 @@ export function initPortfolio() {
             handleSkipInput();
         }
     });
+
+    if (replayBootBtn) {
+        replayBootBtn.addEventListener("click", () => {
+            writeBootSeen(false);
+            runBoot();
+        });
+    }
 
     const prefersReducedMotion =
         typeof window.matchMedia === "function" &&
