@@ -1,1 +1,282 @@
-/* ricordati poi in style.css di impostare transition: opacity 400ms ease su #bootscreen così la dissolvenza combacia esattamente con l'attesa in JS
+:root {
+    --bg: #0b0d0c;
+    --fg: #d8dcd9;
+    --accent: #39ff8f;
+    /* terminal green */
+    --muted: #949c97;
+    /* >= 6.2:1 on --bg for WCAG AA */
+    --font: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+#bootscreen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity 400ms ease;
+}
+
+.bootwrapper {
+    max-width: 640px;
+    width: 100%;
+}
+
+#boottext {
+    margin: 0;
+    font-family: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--accent);
+    font-size: 0.95rem;
+    min-height: 8.5em;
+}
+
+.skipbtn {
+    margin-top: 18px;
+    padding: 8px 0;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.skipbtn:hover,
+.skipbtn:focus-visible {
+    color: var(--fg);
+}
+
+#main-content {
+    max-width: 760px;
+    width: 100%;
+    margin: auto;
+    padding: 36px 24px;
+}
+
+.shell-section+.shell-section {
+    margin-top: 32px;
+}
+
+.prompt-line {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.prompt {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.colon,
+.dollar {
+    color: var(--muted);
+}
+
+.dollar {
+    margin-right: 0.55em;
+}
+
+.path {
+    color: var(--fg);
+}
+
+.typed-cmd {
+    color: var(--fg);
+    font-weight: 700;
+}
+
+.block {
+    color: var(--fg);
+    max-width: 68ch;
+}
+
+.block p {
+    margin: 0 0 8px 0;
+}
+
+.block p:last-child {
+    margin-bottom: 0;
+}
+
+.proj-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.proj-list li {
+    margin-bottom: 14px;
+}
+
+.proj-list li:last-child {
+    margin-bottom: 0;
+}
+
+.desc {
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+    font-size: 0.93rem;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(57, 255, 143, 0.45);
+    overflow-wrap: anywhere;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration-color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.contact-label {
+    color: var(--muted);
+}
+
+.inline-action {
+    background: transparent;
+    border: 0;
+    padding: 4px 2px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: transparent;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.inline-action:hover,
+.inline-action:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.footer-prompt {
+    margin-top: 42px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.prompt-idle {
+    display: inline-flex;
+    align-items: center;
+}
+
+.cursor {
+    display: inline-block;
+    color: var(--accent);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bootscreen {
+        transition: none;
+    }
+
+    .cursor {
+        animation: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        font-size: 15px;
+    }
+
+    #main-content {
+        padding: 24px 18px;
+    }
+
+    .shell-section+.shell-section {
+        margin-top: 24px;
+    }
+
+    .proj-list li {
+        margin-bottom: 10px;
+    }
+
+    .footer-prompt {
+        margin-top: 28px;
+    }
+
+    .proj-list a,
+    .contact-row a,
+    .inline-action {
+        display: inline-block;
+        padding-block: 4px;
+    }
+}
