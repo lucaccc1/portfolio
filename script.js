@@ -33,6 +33,25 @@ export function shouldSkipBoot({
     return Boolean(sessionSeen);
 }
 
+async function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch { }
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "absolute";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+}
+
 function readBootSeen() {
     try {
         return sessionStorage.getItem("bootSeen") === "true";
@@ -57,6 +76,7 @@ export function initPortfolio() {
     const mainContentEl = document.getElementById("main-content");
     const skipBootBtn = document.getElementById("skipboot");
     const replayBootBtn = document.getElementById("replay-boot");
+    const copyEmailBtn = document.getElementById("copy-email");
 
     if (!bootTextEl || !bootScreenEl || !mainContentEl) {
         return;
@@ -143,6 +163,18 @@ export function initPortfolio() {
         replayBootBtn.addEventListener("click", () => {
             writeBootSeen(false);
             runBoot();
+        });
+    }
+
+    if (copyEmailBtn) {
+        let resetTimer = null;
+        copyEmailBtn.addEventListener("click", async () => {
+            const copied = await copyText("lucaccc01@gmail.com");
+            copyEmailBtn.textContent = copied ? "[copied]" : "[manual copy]";
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                copyEmailBtn.textContent = "[copy]";
+            }, 2000);
         });
     }
 
